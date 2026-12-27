@@ -76,18 +76,21 @@ main{position:relative;overflow:hidden}main>section{position:relative}
   <div style="height:58px"></div>
   <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>
   <h2>HAYAT AĞACI KIR DÜĞÜNÜ</h2>
-  <p style="margin-top:10px;color:var(--soft)">Görele, Polonezköy Yolu No: 46<br>34825 Beykoz / İstanbul</p>
-  <div class="iki"><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Hayat+A%C4%9Fac%C4%B1+K%C4%B1r+D%C3%BC%C4%9F%C3%BCn%C3%BC+Beykoz&amp;destination_place_id=ChIJ0WzxIsfNyhQRi9QwZBgkWrs" target="_blank" rel="noopener">Yol Tarifi Al</a><a class="btn bos" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=G%C3%BClin+%26+Abdullah+D%C3%BC%C4%9F%C3%BCn&amp;dates=20270821T190000/20270821T230000&amp;ctz=Europe/Istanbul&amp;location=Hayat+A%C4%9Fac%C4%B1+K%C4%B1r+D%C3%BC%C4%9F%C3%BCn%C3%BC%2C+Polonezk%C3%B6y+Yolu+No%3A46%2C+Beykoz%2C+%C4%B0stanbul" target="_blank" rel="noopener">Takvime Ekle</a></div>
+  <p style="margin-top:10px;color:var(--soft)">Görele, Polonezköy Yolu No:&nbsp;46<br>34825 Beykoz / İstanbul</p>
+  <div class="iki"><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Hayat+A%C4%9Fac%C4%B1+K%C4%B1r+D%C3%BC%C4%9F%C3%BCn%C3%BC+Beykoz&amp;destination_place_id=ChIJ0WzxIsfNyhQRi9QwZBgkWrs" target="_blank" rel="noopener">Yol Tarifi Al</a></div>
   <div id="harita" hidden></div>
 </section>
 
 <style>
 #sayac{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding-top:0}@media(max-width:600px){#sayac{padding-inline:40px}}
+.takvim{grid-column:1/-1}
+#sayac .btn{margin-top:26px}
 #sayac b{display:block;font-weight:500;color:var(--bordo);font-size:clamp(38px,7vw,60px);line-height:1.1;font-variant-numeric:lining-nums tabular-nums}
 #sayac span{font-size:inherit}
 </style>
 <section id="sayac" role="timer" aria-label="Düğüne kalan süre">
   <div><b id="g">–</b><span>Gün</span></div><div><b id="s">–</b><span>Saat</span></div><div><b id="d">–</b><span>Dakika</span></div><div><b id="n">–</b><span>Saniye</span></div>
+  <div class="takvim"><a class="btn" id="takvim" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=G%C3%BClin+%26+Abdullah+D%C3%BC%C4%9F%C3%BCn&amp;dates=20270821T190000/20270821T230000&amp;ctz=Europe/Istanbul&amp;location=Hayat+A%C4%9Fac%C4%B1+K%C4%B1r+D%C3%BC%C4%9F%C3%BCn%C3%BC%2C+Polonezk%C3%B6y+Yolu+No%3A46%2C+Beykoz%2C+%C4%B0stanbul" target="_blank" rel="noopener">Takvime Ekle</a></div>
 </section>
 
 </main>
@@ -151,6 +154,9 @@ main{position:relative;overflow:hidden}main>section{position:relative}
     yaz('d', Math.floor(k / 60) % 60); yaz('n', k % 60);
   };
   say(); setInterval(say, 1000);
+
+  // iPhone ve iPad kendi takvimini açar, diğerleri Google Takvim'e gider
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) { const t = document.getElementById('takvim'); t.href = 'davet.ics'; t.removeAttribute('target'); }
 
   // Harita
   if (!/claude/.test(location.hostname)) {
