@@ -90,17 +90,53 @@ main{position:relative;overflow:hidden}main>section{position:relative}
 </section>
 
 </main>
-<div class="pic" style="height:clamp(300px,60vh,520px)"><canvas data-c="bahce" aria-hidden="true"></canvas></div>
-
 <style>
 .btn{display:inline-block;margin-top:30px;padding:14px 38px;background:var(--bordo);color:#fbf5e8;font-size:21px;text-decoration:none;border-radius:40px;border:1px solid var(--bordo);transition:.25s}
 .btn:hover{background:#8a2c47}.btn:focus-visible{outline:3px solid #7c8556;outline-offset:4px}
 footer{background:var(--bordo);color:#fbf5e8;padding:44px 20px 52px}footer i{display:block;font:400 42px/1.2 "Pinyon Script",cursive;margin-bottom:6px}
 </style>
-<section id="lcv">
-  <h2>KATILIM DURUMU (LCV)</h2>
-  <p style="margin-top:14px">Hazırlıklarımızı tamamlayabilmemiz için formu doldurmanızı rica ederiz.</p>
-  <a class="btn" href="https://form.typeform.com/to/roKRRztQ" target="_blank" rel="noopener">Formu Doldur</a>
+<style>
+#lcv{padding:clamp(64px,11vw,110px) 18px;max-width:none}
+#kart{position:relative;max-width:560px;margin:auto;background:var(--bg);border-radius:34px;padding:46px clamp(26px,7vw,56px) 44px;box-shadow:0 14px 44px #20240f80;display:grid;align-content:center}
+#kart::before{content:"";position:absolute;inset:11px;border:1.3px solid #a65a72;border-radius:25px;pointer-events:none}
+#kart form{display:grid;gap:24px;margin-top:26px;text-align:left}
+#kart fieldset{border:0;padding:0;margin:0;transition:opacity .25s}
+#kart legend,#kart label.ad{display:block;padding:0;font-weight:600;font-size:20px;margin-bottom:6px}
+#kart input[type=text],#kart textarea{width:100%;font:inherit;font-size:21px;color:var(--ink);background:none;border:0;border-bottom:1.6px solid #9aa273;border-radius:0;padding:8px 2px;resize:none}
+#kart ::placeholder{color:#7b7f5d;font-style:italic}
+#kart input:focus,#kart textarea:focus{outline:0;border-color:var(--bordo);box-shadow:0 1.6px var(--bordo)}
+.sec{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sec input{position:absolute;opacity:0}
+.sec span{display:grid;place-items:center;min-height:54px;padding:6px;text-align:center;line-height:1.15;border:1.4px solid #9aa273;border-radius:30px;cursor:pointer;transition:.2s}
+.sec input:checked+span{background:var(--bordo);border-color:var(--bordo);color:#fbf5e8}
+.sec input:focus-visible+span,.say button:focus-visible{outline:3px solid #7c8556;outline-offset:3px}
+.say{display:flex;align-items:center;gap:22px}
+.say button{width:48px;height:48px;border-radius:50%;border:1.4px solid var(--bordo);background:none;color:var(--bordo);font-family:inherit;font-size:30px;line-height:1;padding:0 0 4px;cursor:pointer}
+.say output{font-size:36px;color:var(--bordo);min-width:1.2em;text-align:center;font-variant-numeric:lining-nums tabular-nums}
+#kart .btn{margin:4px auto 0;font-family:inherit;cursor:pointer;min-width:200px}#kart .btn:disabled{opacity:.6}
+#hata{color:var(--bordo);text-align:center;font-weight:600}#hata:empty{display:none}
+#tuzak{position:absolute;left:-9999px}
+#tesekkur i{display:block;font:400 54px/1.2 "Pinyon Script",cursive;color:var(--bordo);margin-bottom:12px}
+</style>
+<section class="pic" id="lcv"><canvas data-c="bahce" aria-hidden="true"></canvas>
+  <div id="kart">
+    <div id="doldur">
+      <h2>BİZİMLE MİSİNİZ?</h2>
+      <p style="margin-top:8px">Sizin için de yer ayırabilmemiz için yanıtınızı bekliyoruz.</p>
+      <form id="lcvform" novalidate>
+        <div><label class="ad" for="isim">Adınız soyadınız</label><input type="text" id="isim" name="isim" autocomplete="name" maxlength="80"></div>
+        <fieldset><legend>Katılabilecek misiniz?</legend><div class="sec">
+          <label><input type="radio" name="katilim" value="Evet"><span>Evet, oradayım</span></label>
+          <label><input type="radio" name="katilim" value="Hayır"><span>Maalesef gelemiyorum</span></label></div></fieldset>
+        <fieldset id="kisialan"><legend>Kaç kişi geleceksiniz?</legend><div class="say"><button type="button" id="eksi" aria-label="Azalt">−</button><output id="kisi" aria-live="polite">1</output><button type="button" id="arti" aria-label="Artır">+</button></div></fieldset>
+        <div><label class="ad" for="not">Bize bir not bırakın</label><textarea id="not" name="not" rows="2" maxlength="500" placeholder="İsteğe bağlı"></textarea></div>
+        <input type="text" id="tuzak" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p id="hata" role="alert"></p>
+        <button class="btn" id="gonder">Gönder</button>
+      </form>
+    </div>
+    <div id="tesekkur" tabindex="-1" hidden><i>Teşekkürler</i><p id="mesaj"></p></div>
+  </div>
 </section>
 <footer><i>Sevgiyle bekliyoruz</i>Gülin &amp; Abdullah</footer>
 
@@ -116,11 +152,37 @@ footer{background:var(--bordo);color:#fbf5e8;padding:44px 20px 52px}footer i{dis
   };
   say(); setInterval(say, 1000);
 
-  // Harita (Claude önizlemesinde dış sayfa açılmadığı için orada gizli kalır)
+  // Harita
   if (!/claude/.test(location.hostname)) {
     const m = document.createElement('iframe'); m.title = 'Hayat Ağacı Kır Düğünü haritası'; m.loading = 'lazy'; m.referrerPolicy = 'no-referrer-when-downgrade';
     m.src = 'https://www.google.com/maps?q=Hayat+A%C4%9Fac%C4%B1+K%C4%B1r+D%C3%BC%C4%9F%C3%BCn%C3%BC,+Polonezk%C3%B6y+Yolu+No:46+Beykoz&hl=tr&z=14&output=embed';
     const k = document.getElementById('harita'); k.append(m); k.hidden = false;
+  }
+
+  // ---- Katılım formu: yanıtlar bu adrese gider ----
+  const LCV_ADRES = 'https://script.google.com/macros/s/AKfycbxDJntc-5srswYewdWBJLL0QW1C9_MAl9SuTK4To2teDFPu-lYbWERF5pyTZfnm5r2M3g/exec';
+  {
+    const el = i => document.getElementById(i), f = el('lcvform'); let kisi = 1;
+    const ayar = n => { kisi = Math.min(10, Math.max(1, n)); el('kisi').textContent = kisi; };
+    el('eksi').onclick = () => ayar(kisi - 1); el('arti').onclick = () => ayar(kisi + 1);
+    f.oninput = () => { el('hata').textContent = ''; };
+    f.onchange = () => { const h = f.katilim.value === 'Hayır'; el('kisialan').disabled = h; el('kisialan').style.opacity = h ? .35 : 1; };
+    f.onsubmit = async e => {
+      e.preventDefault(); const isim = f.isim.value.trim(), k = f.katilim.value; el('hata').textContent = '';
+      if (!isim) { el('hata').textContent = 'Adınızı ve soyadınızı yazar mısınız?'; f.isim.focus(); return; }
+      if (!k) { el('hata').textContent = 'Katılıp katılamayacağınızı seçer misiniz?'; return; }
+      if (f.site.value) return;
+      const b = el('gonder'); b.disabled = true; b.textContent = 'Gönderiliyor…';
+      try {
+        if (LCV_ADRES) {
+          const y = await fetch(LCV_ADRES, { method: 'POST', body: JSON.stringify({ isim, katilim: k, kisi: k === 'Evet' ? kisi : 0, not: f.not.value.trim() }) });
+          if (!(await y.json()).tamam) throw 0;
+        }
+        el('kart').style.minHeight = el('kart').offsetHeight + 'px';
+        el('mesaj').textContent = (k === 'Evet' ? 'Sizi aramızda görmek için sabırsızlanıyoruz, ' : 'Yanıtınız için teşekkür ederiz, aklımızda olacaksınız ') + isim.split(' ')[0] + '.' + (LCV_ADRES ? '' : ' (Örnek ekran: bu yanıt hiçbir yere kaydedilmedi.)');
+        el('doldur').hidden = true; el('tesekkur').hidden = false; el('tesekkur').focus({ preventScroll: true });
+      } catch (_) { el('hata').textContent = 'Gönderilemedi. Lütfen tekrar dener misiniz?'; b.disabled = false; b.textContent = 'Gönder'; }
+    };
   }
 
   // ---- Suluboya çiçekler: önce küçük resimler hazırlanır, sonra sayfaya serpiştirilir ----
