@@ -31,21 +31,20 @@ svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 <style>
 .pic{position:relative;overflow:hidden;background:#7c8556}
 canvas{position:absolute;inset:0;width:100%;height:100%}
-#kapak{height:100vh;height:100svh;min-height:900px;display:grid;place-content:center}
+#kapak{height:100vh;height:100svh;min-height:max(900px,min(1060px,250vw));display:grid;place-content:center}
 #kapak>div{position:relative;animation:gel 1.4s ease both}
 h1{font-weight:500;color:var(--bordo);font-size:min(11.3vw,64px);letter-spacing:.05em;line-height:1;margin:12px 0}
 h1 span{display:block}h1 .ve{font-size:.62em;line-height:1.3;color:var(--ink)}
 .sp,.big{font-size:clamp(21px,2.8vh,25px);line-height:1.4}.sp{letter-spacing:.06em}
-#kapak #cerceve{width:clamp(180px,24svh,235px);margin:0 auto 54px}
+#kapak #cerceve{width:min(74vw,320px);margin:0 auto 22px}
 #cift{display:block;width:100%;height:auto}
-#cerceve canvas{inset:-20%;width:140%;height:140%;pointer-events:none}
-@media(min-width:800px){#kapak{min-height:1020px}#kapak #cerceve{width:265px;margin-bottom:66px}}
+@media(min-width:800px){#kapak{min-height:1190px}#kapak #cerceve{width:430px;margin-bottom:26px}}
 @keyframes gel{from{opacity:0;transform:translateY(16px)}}
 main{position:relative;overflow:hidden}main>section{position:relative}
 </style>
 <header class="pic" id="kapak">
   <canvas data-c="kapak" role="img" aria-label="Zeytin yeşili zemin üzerinde bordo, pembe ve krem çiçekler"></canvas>
-  <div id="cerceve"><img id="cift" src="cift-3.webp" width="1000" height="1333" alt="Gülin ve Abdullah'ın oval çerçeve içinde çiçek buketli çizimi"><canvas data-c="celenk" aria-hidden="true"></canvas></div>
+  <div id="cerceve"><img id="cift" src="cift-4.webp" width="1086" height="1448" alt="Gülin ve Abdullah'ın oval çerçeve içinde çiçek buketli çizimi"></div>
   <div><p class="sp">DAVETLİSİNİZ!</p><h1><span>GÜLİN</span><span class="ve">&amp;</span><span>ABDULLAH</span></h1><p class="big">21 Ağustos 2027</p><p class="big" style="margin-top:12px">Beykoz, İstanbul</p></div>
 </header>
 <main><canvas data-c="kenar" aria-hidden="true"></canvas>
@@ -313,19 +312,8 @@ main{position:relative;overflow:hidden}main>section{position:relative}
       }
       koy(x, zambaklar[0], cx, cy - 2 * k, 70 * k, .1);
     },
-    // fotoğraf çerçevesini saran çelenk
-    celenk(x, w, h) {
-      const g = w / 1.4, k = g / 1086, cx = w / 2 - 6 * k, cy = h / 2 + 3 * k, rx = 518 * k, ry = 634 * k;
-      const yer = (a, d) => { const c = Math.cos(a), s = Math.sin(a); return [cx + c * (rx + d * g), cy + s * (ry + d * g), Math.atan2(s / ry, c / rx) + 1.571]; };
-      const tur = (n, f) => { for (let i = 0; i < n; i++) f((i + R(-.25, .25)) / n * 6.2832, i); };
-      tur(60, a => { const p = yer(a, .015); yap(x, p[0], p[1], g * R(.15, .2), p[2] + R(-.95, .95)); });
-      tur(30, a => { const p = yer(a, .012); yap(x, p[0], p[1], g * R(.1, .13), p[2] + (R() < .5 ? -1 : 1) * R(1.2, 1.6)); });
-      tur(26, a => { const p = yer(a, R(.1, .135)), b = g * R(.05, .066); koy(x, sec(R() < .5 ? bordolar : R() < .5 ? guller : kremler), p[0], p[1], b, R(6.28)); });
-      tur(34, (a, i) => { const p = yer(a, R(.04, .055)), b = g * R(.048, .064); koy(x, sec(i % 2 ? bordolar : i % 4 ? guller : kremler), p[0], p[1], b, R(6.28)); });
-      for (let i = 0; i < 12; i++) { const p = yer(i / 12 * 6.2832 + .26, .075), b = g * R(.125, .15); koy(x, zambaklar[i % 4], p[0], p[1], b, R(6.28)); }
-    },
     kapak(x, w, h) {
-      const cx = w / 2, cy = h / 2, pw = Math.min(w * .43, 330), ph = Math.min(h * .43, 470), ara = Math.max(46, Math.min(78, w * .1));
+      const cx = w / 2, cy = h / 2, pw = Math.min(w * .43, 330), ph = Math.min(h * .44, 560), ara = Math.max(46, Math.min(78, w * .1));
       const f = (a, b) => (Math.abs((a - cx) / pw) ** 2.8 + Math.abs((b - cy) / ph) ** 2.8) ** (1 / 2.8);
       zemin(x, w, h);
       const pano = k => { x.beginPath(); for (let i = 0; i <= 240; i++) { const q = i / 240 * 6.2832, c = Math.cos(q), s = Math.sin(q), m = (Math.abs(c) ** 2.8 + Math.abs(s) ** 2.8) ** (-1 / 2.8) * (k + .018 * Math.sin(q * 16)); x.lineTo(cx + c * pw * m, cy + s * ph * m); } x.closePath(); };
