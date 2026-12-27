@@ -42,7 +42,7 @@ main{position:relative;overflow:hidden}main>section{position:relative}
 </style>
 <header class="pic" id="kapak">
   <canvas data-c="kapak" role="img" aria-label="Zeytin yeşili zemin üzerinde bordo, pembe ve krem çiçekler"></canvas>
-  <div><p class="sp">DAVETLİSİNİZ!</p><h1><span>GÜLİN</span><span class="ve">&amp;</span><span>ABDULLAH</span></h1><p class="big">21 Ağustos 2027<br>Cumartesi</p><p class="big" style="margin-top:12px">Hayat Ağacı</p></div>
+  <div><p class="sp">DAVETLİSİNİZ!</p><h1><span>GÜLİN</span><span class="ve">&amp;</span><span>ABDULLAH</span></h1><p class="big">21 Ağustos 2027<br>Cumartesi</p><p class="big" style="margin-top:12px">Hayat Ağacı, Beykoz</p></div>
 </header>
 <main><canvas data-c="kenar" aria-hidden="true"></canvas>
 
@@ -56,18 +56,32 @@ main{position:relative;overflow:hidden}main>section{position:relative}
   <svg class="kivrim" viewBox="0 0 210 50" aria-hidden="true"><path d="M4 34C24 6 46 42 72 28C88 19 82 6 73 12C65 18 78 34 100 24C118 16 134 16 150 30"/><path d="M150 30C160 39 168 38 170 36C156 26 158 14 165 14C169 14 170 18 170 20C171 17 173 13 177 14C184 16 182 28 170 36C184 38 194 34 206 28"/></svg>
 </section>
 
+<style>
+.iki{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}.iki .btn{margin:0;padding:12px 30px}
+.btn.bos{background:none;color:var(--bordo)}.btn.bos:hover{background:var(--bordo);color:#fbf5e8}
+#harita{margin-top:34px;padding:9px;border:1.3px solid #a65a72;border-radius:26px}
+#harita iframe{display:block;width:100%;height:clamp(280px,44vw,380px);border:0;border-radius:18px;filter:sepia(.28) saturate(.85)}
+</style>
 <section id="yer" style="padding-top:0">
   <h2>21 AĞUSTOS 2027 CUMARTESİ</h2>
   <div style="height:44px"></div>
   <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>
-  <h2>HAYAT AĞACI</h2>
-  <p style="margin-top:10px;color:var(--soft)">Açık adres ve yol tarifi yakında burada olacak.</p>
+  <h2>HAYAT AĞACI KIR DÜĞÜNÜ</h2>
+  <p style="margin-top:10px;color:var(--soft)">Görele, Polonezköy Yolu No: 46<br>34825 Beykoz / İstanbul</p>
+  <div class="iki"><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Hayat+A%C4%9Fac%C4%B1+K%C4%B1r+D%C3%BC%C4%9F%C3%BCn%C3%BC+Beykoz&amp;destination_place_id=ChIJ0WzxIsfNyhQRi9QwZBgkWrs" target="_blank" rel="noopener">Yol Tarifi Al</a><a class="btn bos" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=G%C3%BClin+%26+Abdullah+D%C3%BC%C4%9F%C3%BCn&amp;dates=20270821/20270822&amp;location=Hayat+A%C4%9Fac%C4%B1+K%C4%B1r+D%C3%BC%C4%9F%C3%BCn%C3%BC%2C+Polonezk%C3%B6y+Yolu+No%3A46%2C+Beykoz%2C+%C4%B0stanbul" target="_blank" rel="noopener">Takvime Ekle</a></div>
+  <div id="harita" hidden></div>
 </section>
 
 <section id="program" style="padding-top:0">
   <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="1.500"/><path d="M8 2.800V7M16 2.800V7M3.500 10h17"/></svg>
   <h3>ETKİNLİK PROGRAMI</h3>
   <p style="color:var(--soft)">Saatler yakında burada olacak.</p>
+</section>
+
+<section id="notlar" style="padding-top:0">
+  <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V10M12 14c-5 0-7-3-7-7 4 0 7 2 7 7zM12 11c0-5 3-8 7-8 0 5-2 8-7 8z"/></svg>
+  <h3>KÜÇÜK NOTLAR</h3>
+  <p>Düğünümüz açık havada, yeşillikler içinde olacak. Çimde rahat edeceğiniz ayakkabılar seçmenizi, akşam serinliği için de yanınıza ince bir şal veya ceket almanızı öneririz.</p>
 </section>
 
 <style>
@@ -105,6 +119,13 @@ footer{background:var(--bordo);color:#fbf5e8;padding:44px 20px 52px}footer i{dis
     yaz('d', Math.floor(k / 60) % 60); yaz('n', k % 60);
   };
   say(); setInterval(say, 1000);
+
+  // Harita (Claude önizlemesinde dış sayfa açılmadığı için orada gizli kalır)
+  if (!/claude/.test(location.hostname)) {
+    const m = document.createElement('iframe'); m.title = 'Hayat Ağacı Kır Düğünü haritası'; m.loading = 'lazy'; m.referrerPolicy = 'no-referrer-when-downgrade';
+    m.src = 'https://www.google.com/maps?q=Hayat+A%C4%9Fac%C4%B1+K%C4%B1r+D%C3%BC%C4%9F%C3%BCn%C3%BC,+Polonezk%C3%B6y+Yolu+No:46+Beykoz&hl=tr&z=14&output=embed';
+    const k = document.getElementById('harita'); k.append(m); k.hidden = false;
+  }
 
   // ---- Suluboya çiçekler: önce küçük resimler hazırlanır, sonra sayfaya serpiştirilir ----
   let t = 7;
