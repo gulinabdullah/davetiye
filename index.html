@@ -46,12 +46,14 @@ main{position:relative;overflow:hidden}main>section{position:relative}
 <main><canvas data-c="kenar" aria-hidden="true"></canvas>
 
 <style>
-#cift{display:block;width:min(100%,440px);height:auto;margin:0 auto 44px;mix-blend-mode:multiply}
+#cerceve{position:relative;width:min(88%,420px);margin:clamp(20px,5vw,50px) auto clamp(84px,13vw,120px)}
+#cift{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+#cerceve canvas{inset:-20%;width:140%;height:140%;pointer-events:none}
 #davet p{max-width:26em;margin:auto}
 .kivrim{display:block;width:210px;margin:56px auto 0;fill:none;stroke:var(--bordo);stroke-width:1.8;stroke-linecap:round}
 </style>
 <section id="davet">
-  <img id="cift" src="cift-2.webp" width="1000" height="1333" alt="Gülin ve Abdullah'ın oval çerçeve içinde çiçek buketli çizimi">
+  <div id="cerceve"><img id="cift" src="cift-2.webp" width="1000" height="1333" alt="Gülin ve Abdullah'ın oval çerçeve içinde çiçek buketli çizimi"><canvas data-c="celenk" aria-hidden="true"></canvas></div>
   <h2 style="margin-bottom:12px">AİLELERİMİZLE BİRLİKTE</h2>
   <p>Hayatımızın en güzel gününde sizi de aramızda görmekten mutluluk duyarız.</p>
   <svg class="kivrim" viewBox="0 0 210 50" aria-hidden="true"><path d="M4 34C24 6 46 42 72 28C88 19 82 6 73 12C65 18 78 34 100 24C118 16 134 16 150 30"/><path d="M150 30C160 39 168 38 170 36C156 26 158 14 165 14C169 14 170 18 170 20C171 17 173 13 177 14C184 16 182 28 170 36C184 38 194 34 206 28"/></svg>
@@ -105,6 +107,7 @@ main{position:relative;overflow:hidden}main>section{position:relative}
 .sec input:focus-visible+span,.say button:focus-visible{outline:3px solid #7c8556;outline-offset:3px}
 .say{display:flex;align-items:center;gap:22px}
 .say button{width:48px;height:48px;border-radius:50%;border:1.4px solid var(--bordo);background:none;color:var(--bordo);font-family:inherit;font-size:30px;line-height:1;padding:0 0 4px;cursor:pointer}
+.say button:disabled{opacity:.35;cursor:default}
 .say output{font-size:32px;color:var(--bordo);min-width:1.2em;text-align:center;font-variant-numeric:lining-nums tabular-nums}
 #kart .btn{margin:4px auto 0;font-family:inherit;cursor:pointer;min-width:200px}#kart .btn:disabled{opacity:.6}
 #hata{color:var(--bordo);text-align:center;font-weight:600}#hata:empty{display:none}
@@ -117,8 +120,8 @@ main{position:relative;overflow:hidden}main>section{position:relative}
       <h2>KATILIM DURUMU</h2>
       <form id="lcvform" novalidate>
         <div><label class="ad" for="isim">Adınız soyadınız</label><input type="text" id="isim" name="isim" autocomplete="name" maxlength="80"></div>
-        <fieldset><legend>Katılabilecek misiniz?</legend><div class="sec">
-          <label><input type="radio" name="katilim" value="Evet"><span>Evet, oradayım</span></label>
+        <fieldset><legend>Katılım durumu</legend><div class="sec">
+          <label><input type="radio" name="katilim" value="Evet"><span>Evet</span></label>
           <label><input type="radio" name="katilim" value="Hayır"><span>Maalesef gelemiyorum</span></label></div></fieldset>
         <fieldset id="kisialan"><legend>Kaç kişi geleceksiniz?</legend><div class="say"><button type="button" id="eksi" aria-label="Azalt">−</button><output id="kisi" aria-live="polite">1</output><button type="button" id="arti" aria-label="Artır">+</button></div></fieldset>
         <div><label class="ad" for="not">Bize bir not bırakın</label><textarea id="not" name="not" rows="2" maxlength="500" placeholder="İsteğe bağlı"></textarea></div>
@@ -154,14 +157,14 @@ main{position:relative;overflow:hidden}main>section{position:relative}
   const LCV_ADRES = 'https://script.google.com/macros/s/AKfycbxDJntc-5srswYewdWBJLL0QW1C9_MAl9SuTK4To2teDFPu-lYbWERF5pyTZfnm5r2M3g/exec';
   {
     const el = i => document.getElementById(i), f = el('lcvform'); let kisi = 1;
-    const ayar = n => { kisi = Math.min(10, Math.max(1, n)); el('kisi').textContent = kisi; };
-    el('eksi').onclick = () => ayar(kisi - 1); el('arti').onclick = () => ayar(kisi + 1);
+    const ayar = n => { kisi = Math.min(3, Math.max(1, n)); el('kisi').textContent = kisi; el('eksi').disabled = kisi === 1; el('arti').disabled = kisi === 3; };
+    ayar(1); el('eksi').onclick = () => ayar(kisi - 1); el('arti').onclick = () => ayar(kisi + 1);
     f.oninput = () => { el('hata').textContent = ''; };
     f.onchange = () => { const h = f.katilim.value === 'Hayır'; el('kisialan').disabled = h; el('kisialan').style.opacity = h ? .35 : 1; };
     f.onsubmit = async e => {
       e.preventDefault(); const isim = f.isim.value.trim(), k = f.katilim.value; el('hata').textContent = '';
       if (!isim) { el('hata').textContent = 'Adınızı ve soyadınızı yazar mısınız?'; f.isim.focus(); return; }
-      if (!k) { el('hata').textContent = 'Katılıp katılamayacağınızı seçer misiniz?'; return; }
+      if (!k) { el('hata').textContent = 'Katılım durumunuzu seçer misiniz?'; return; }
       if (f.site.value) return;
       const b = el('gonder'); b.disabled = true; b.textContent = 'Gönderiliyor…';
       try {
@@ -284,6 +287,17 @@ main{position:relative;overflow:hidden}main>section{position:relative}
     x.globalAlpha = 1;
   };
   const cizimler = {
+    // fotoğraf çerçevesini saran çelenk
+    celenk(x, w, h) {
+      const g = w / 1.4, k = g / 1086, cx = w / 2 - 6 * k, cy = h / 2 + 3 * k, rx = 518 * k, ry = 634 * k;
+      const yer = (a, d) => { const c = Math.cos(a), s = Math.sin(a); return [cx + c * (rx + d * g), cy + s * (ry + d * g), Math.atan2(s / ry, c / rx) + 1.571]; };
+      const tur = (n, f) => { for (let i = 0; i < n; i++) f((i + R(-.25, .25)) / n * 6.2832, i); };
+      tur(60, a => { const p = yer(a, .015); yap(x, p[0], p[1], g * R(.15, .2), p[2] + R(-.95, .95)); });
+      tur(30, a => { const p = yer(a, .012); yap(x, p[0], p[1], g * R(.1, .13), p[2] + (R() < .5 ? -1 : 1) * R(1.2, 1.6)); });
+      tur(26, a => { const p = yer(a, R(.1, .135)), b = g * R(.05, .066); koy(x, sec(R() < .5 ? bordolar : R() < .5 ? guller : kremler), p[0], p[1], b, R(6.28)); });
+      tur(34, (a, i) => { const p = yer(a, R(.04, .055)), b = g * R(.048, .064); koy(x, sec(i % 2 ? bordolar : i % 4 ? guller : kremler), p[0], p[1], b, R(6.28)); });
+      for (let i = 0; i < 12; i++) { const p = yer(i / 12 * 6.2832 + .26, .075), b = g * R(.125, .15); koy(x, zambaklar[i % 4], p[0], p[1], b, R(6.28)); }
+    },
     kapak(x, w, h) {
       const cx = w / 2, cy = h / 2, pw = Math.min(w * .43, 330), ph = Math.min(h * .4, 390), ara = Math.max(46, Math.min(78, w * .1));
       const f = (a, b) => (Math.abs((a - cx) / pw) ** 2.8 + Math.abs((b - cy) / ph) ** 2.8) ** (1 / 2.8);
